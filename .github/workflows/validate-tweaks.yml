@@ -1,7 +1,8 @@
 name: Validate tweaks
 on:
   push:
-    branches: [development]
+    # TEMPORARY, for one forced run only: this branch starts the workflow by its own push.
+    branches: [development, ci-arm-forced-run]
   pull_request:
     branches: [development]
   workflow_dispatch:

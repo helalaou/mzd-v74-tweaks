@@ -68,7 +68,12 @@ machine() {
 }
 
 # starts: starts a 32-bit ARM program in a container; $said holds what Docker printed.
-starts() { said=$(docker run --rm --network none --platform linux/arm/v5 "$image" true 2>&1); }
+starts() {
+    # TEMPORARY, for one forced run only: until qemu-arm is registered, answer as a runner with a 64-bit-only
+    # processor does, so that the skipped tries, the last try under qemu-arm and the build under it all run.
+    if ! through_qemu; then said='exec format error (forced for this run)'; return 1; fi
+    said=$(docker run --rm --network none --platform linux/arm/v5 "$image" true 2>&1)
+}
 
 # through_qemu: whether these programs go to qemu-arm on this machine (known only on Linux).
 through_qemu() { [ -e "$entry" ] && grep -q '^enabled' "$entry"; }
